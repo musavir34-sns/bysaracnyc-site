@@ -16,7 +16,13 @@ def check():
         "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
         "Cookie": "CONSENT=YES+1; SOCS=CAI",
     })
-    page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+    resp = urllib.request.urlopen(req, timeout=30)
+    page = resp.read().decode("utf-8", "replace")
+    print("debug url:", resp.geturl(), "len:", len(page),
+          "isLiveNow:", re.findall(r'"isLiveNow":\w+', page)[:2],
+          "canon:", re.findall(r'<link rel="canonical" href="[^"]+"', page)[:1],
+          "title:", re.findall(r"<title>[^<]*", page)[:1],
+          "videoIds:", re.findall(r'"videoId":"([\w-]{11})"', page)[:3])
     canon = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', page)
     live = re.search(r'"isLiveNow":true', page)
     if not (canon and live):
