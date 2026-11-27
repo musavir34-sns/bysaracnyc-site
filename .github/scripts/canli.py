@@ -22,6 +22,10 @@ def check():
     ids = [(m.start(), m.group(1)) for m in re.finditer(r'"(?:videoId|contentId)":"([\w-]{11})"', page)]
     marks = sorted(m.start() for k in LIVE_MARKS for m in re.finditer(re.escape(k), page))
     vid = None
+    w = [m.start() for m in re.finditer(r'\d[\d,.]* watching', page)]
+    print("debug marks", marks[:6], "watching", w[:4], "ids", len(ids), [(p, v) for p, v in ids[:4]])
+    for at in marks[:6]:
+        print("debug ctx", at, repr(page[max(0, at - 400):at + 60])[:600])
     for at in marks:
         prev = [v for pos, v in ids if pos < at and at - pos < 15000]
         if prev:
