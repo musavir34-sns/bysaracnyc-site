@@ -389,7 +389,7 @@
     nodes.forEach(n=>{const k=n.dataset.i18n;n.innerHTML=(l!=='tr'&&d&&d[k])?d[k]:n.dataset.tr});
     alts.forEach(n=>{const k=n.dataset.i18nAlt;n.alt=(l!=='tr'&&d&&d[k])?d[k].replace(/<[^>]+>/g,''):n.dataset.tralt});
     arias.forEach(n=>{const k=n.dataset.i18nAria;n.setAttribute('aria-label',(l!=='tr'&&d&&d[k])?d[k]:n.dataset.traria)});
-    const tk=(l!=='tr'&&d&&d.tick)?d.tick:TICK_TR;
+    const en=(T.en&&T.en.tick)||[];const tk=TICK_TR.flatMap((t,i)=>en[i]?[t,en[i]]:[t]);
     const one=tk.map(t=>'<span>✦ '+esc(t)+'</span>').join('');tick.innerHTML=one+one+one;
     sel.value=l;
     try{localStorage.setItem('lang',l)}catch(e){}
