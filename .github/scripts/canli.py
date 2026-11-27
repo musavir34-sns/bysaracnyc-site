@@ -15,25 +15,25 @@ def now():
 def check():
     req = urllib.request.Request(URL, headers={
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
-        "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
         "Cookie": "CONSENT=YES+1; SOCS=CAI",
     })
     page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
-    order = []
-    for m in re.finditer(r'"videoId":"([\w-]{11})"', page):
-        if not order or order[-1][0] != m.group(1):
-            if m.group(1) not in [o[0] for o in order]:
-                order.append((m.group(1), m.start()))
-    order = order[:6]  # live streams are listed first
-    for n, (vid, pos) in enumerate(order):
-        stop = order[n + 1][1] if n + 1 < len(order) else pos + 15000
-        seg = page[pos:stop]
-        if any(k in seg for k in LIVE_MARKS):
-            t = (re.search(r'"title":\{"content":"((?:[^"\\]|\\.)*)"', seg)
-                 or re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', seg))
-            title = json.loads('"' + t.group(1) + '"') if t else ""
-            return {"live": True, "id": vid, "title": html.unescape(title)}
-    return {"live": False}
+    hits = [page.find(k) for k in LIVE_MARKS]
+    hits = [h for h in hits if h >= 0]
+    print("debug len", len(page), "live mark at", hits[:3])
+    if not hits:
+        return {"live": False}
+    at = min(hits)
+    before = list(re.finditer(r'"videoId":"([\w-]{11})"', page[max(0, at - 20000):at]))
+    if not before:
+        return {"live": False}
+    vid = before[-1].group(1)
+    seg = page[page.find(vid):at + 20000]
+    t = (re.search(r'"title":\{"content":"((?:[^"\\]|\\.)*)"', seg)
+         or re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', seg))
+    title = json.loads('"' + t.group(1) + '"') if t else ""
+    return {"live": True, "id": vid, "title": html.unescape(title)}
 
 try:
     new = check()
