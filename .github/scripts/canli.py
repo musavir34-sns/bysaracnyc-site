@@ -25,7 +25,8 @@ def check():
     if not hits:
         return {"live": False}
     at = min(hits)
-    before = list(re.finditer(r'"(?:videoId|contentId)":"([\w-]{11})"', page[max(0, at - 20000):at]))
+    before = list(re.finditer(r'"(?:videoId|contentId)":"([\w-]{11})"', page[:at]))
+    print("debug mark", at, "ids before", len(before), [b.group(1) for b in before[-3:]])
     if not before:
         return {"live": False}
     vid = before[-1].group(1)
