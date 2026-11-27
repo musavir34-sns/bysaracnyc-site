@@ -21,11 +21,11 @@ def check():
     page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
     hits = [page.find(k) for k in LIVE_MARKS]
     hits = [h for h in hits if h >= 0]
-    print("debug len", len(page), "live mark at", hits[:3])
+    
     if not hits:
         return {"live": False}
     at = min(hits)
-    before = list(re.finditer(r'"videoId":"([\w-]{11})"', page[max(0, at - 20000):at]))
+    before = list(re.finditer(r'"(?:videoId|contentId)":"([\w-]{11})"', page[max(0, at - 20000):at]))
     if not before:
         return {"live": False}
     vid = before[-1].group(1)
