@@ -189,6 +189,7 @@
       <option value="en">English</option>
       <option value="fr">Français</option>
       <option value="es">Español</option>
+      <option value="it">Italiano</option>
       <option value="ru">Русский</option>
       <option value="ar">العربية</option>
       <option value="fa">فارسی</option>
@@ -395,7 +396,8 @@
   };
   let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
   const nav=(navigator.language||'tr').slice(0,2).toLowerCase();
-  setLang(saved||(['tr','en','fr','es','ru','ar','fa'].includes(nav)?nav:'en'));
+  const q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+  setLang(T[q]||q==='tr'?q:saved||(['tr','en','fr','es','it','ru','ar','fa'].includes(nav)?nav:'en'));
   sel.addEventListener('change',()=>setLang(sel.value));
 
   // text size
