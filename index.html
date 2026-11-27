@@ -104,6 +104,22 @@
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(40px,6vw,72px)}
   @media (max-width:900px){.split{grid-template-columns:1fr}}
 
+
+  /* live-now banner */
+  .live{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px var(--pad);background:#B00020;color:#fff;text-decoration:none;font-family:var(--wide);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  .live[hidden]{display:none}
+  .live:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .live .dot{width:10px;height:10px;border-radius:50%;background:#fff;flex:none}
+  @media (prefers-reduced-motion:no-preference){.live .dot{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{opacity:.25}}}
+  .live .lt{font-family:var(--text);font-weight:400;text-transform:none;letter-spacing:0;max-width:60ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .live .go{text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:600px){.live{gap:8px 12px}.live .lt{display:none}.bar{grid-template-columns:1fr}.mark{justify-self:center}.tools{justify-content:center;flex-wrap:wrap}}
+  .live-box{margin:28px 0 8px}
+  .live-box[hidden]{display:none}
+  .live-box h3{display:flex;align-items:center;gap:10px;font-family:var(--wide);font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px;color:#ff4d5e}
+  .live-box h3::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff4d5e}
+  .live-box .yt{max-width:960px}
+
   /* youtube lite player */
   .yt{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 30% 30%,var(--rouge-2),#0A0204 70%);border:1px solid var(--hair);overflow:hidden}
   .yt button{all:unset;position:absolute;inset:0;cursor:pointer;display:flex;align-items:flex-end}
@@ -181,6 +197,7 @@
 
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tick"></div></div>
 
+<a class="live" id="live" href="https://www.youtube.com/@sibelsarac55/live" target="_blank" rel="noopener" hidden><span class="dot" aria-hidden="true"></span><span data-i18n="live_now">Şu an canlı</span><span class="lt" id="live-t"></span><span class="go" data-i18n="live_go">İzle →</span></a>
 <header class="bar">
   <nav class="nav" aria-label="Menu" data-i18n-aria="menu">
     <a href="#moda" data-i18n="nav_fashion">Moda</a>
@@ -273,6 +290,7 @@
             <option data-i18n="o3">Günlük giyim</option>
             <option data-i18n="o4">Stil danışmanlığı</option>
             <option data-i18n="o5">Marka iş birliği</option>
+          <option data-i18n="o6">Canlı yayın sorusu / astroloji</option>
           </select></label>
         <label class="full"><span data-i18n="f_msg">Kısaca anlatın</span><textarea name="msg" required></textarea></label>
         <p class="note" data-i18n="f_note">"Gönder"e basınca e-posta uygulamanız hazır mesajla açılır; göndermeyi orada onaylayın. Adres: info@bysaracnyc.com</p>
@@ -300,6 +318,7 @@
         <div><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><h3 data-i18n="tp3">Yaşam koçluğu ve farkındalık</h3><p data-i18n="tp3d">İlişkiler, kararlar, yeni başlangıçlar; hayatın içinden sohbetler.</p></div>
         <div><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="currentColor"/></svg><h3 data-i18n="tp4">Canlı yayınlar</h3><p data-i18n="tp4d">Dolunaylar, yeni aylar, retrolar; her büyük gökyüzü olayında şehirden canlı.</p></div>
       </div>
+      <div class="live-box" id="live-box" hidden><h3 data-i18n="live_now">Şu an canlı</h3><div id="live-slot"></div></div>
       <div class="vids">
         <div class="yt" data-id="uHrSGxbijjI"><button type="button"><img src="https://i.ytimg.com/vi/uHrSGxbijjI/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="cap">5. CADDE'DE GÜNAH ÇIKARMA OPERASYONU <span class="views">392K</span></span></button></div>
         <div class="side">
@@ -366,7 +385,7 @@
   <p class="copy">© <span id="yr">2026</span> Sibel Saraç — bysaracnyc.com</p>
 </footer>
 
-<script src="i18n.js?v=20261128c"></script>
+<script src="i18n.js?v=20261128live"></script>
 <script>
 {
   const root=document.documentElement;
@@ -447,6 +466,30 @@
       const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){run(x.target);io.unobserve(x.target)}})},{threshold:.6});
       els.forEach(e=>io.observe(e));
     }
+  }
+
+  // live now: canli.json is updated by a GitHub Action while the channel is live
+  {
+    const bar=document.getElementById('live'),box=document.getElementById('live-box'),slot=document.getElementById('live-slot');
+    let shown='';
+    const check=()=>fetch('/canli.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+      const fresh=d&&d.live&&d.id&&/^[\w-]{11}$/.test(d.id)&&(!d.since||Date.now()-Date.parse(d.since)<12*3600e3);
+      if(!fresh){bar.hidden=true;box.hidden=true;shown='';return}
+      bar.href='https://www.youtube.com/watch?v='+d.id;
+      document.getElementById('live-t').textContent=d.title||'';
+      bar.hidden=false;
+      if(shown!==d.id){
+        shown=d.id;
+        const v=document.createElement('div');v.className='yt';v.dataset.id=d.id;
+        v.innerHTML='<button type="button"><img src="https://i.ytimg.com/vi/'+d.id+'/hqdefault_live.jpg" alt="" loading="lazy"><span class="play"></span><span class="cap"></span></button>';
+        v.querySelector('.cap').textContent=d.title||'';
+        const b=v.querySelector('button');b.setAttribute('aria-label',d.title||'Live');
+        b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+d.id+'?autoplay=1';f.title=d.title||'Live';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;v.replaceChildren(f);f.focus()});
+        slot.replaceChildren(v);
+      }
+      box.hidden=false;
+    }).catch(()=>{});
+    check();setInterval(check,180000);
   }
   document.getElementById('yr').textContent=new Date().getFullYear();
   document.getElementById('req').addEventListener('submit',e=>{
