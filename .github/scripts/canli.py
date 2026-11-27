@@ -19,18 +19,17 @@ def check():
         "Cookie": "CONSENT=YES+1; SOCS=CAI",
     })
     page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
-    hits = [page.find(k) for k in LIVE_MARKS]
-    hits = [h for h in hits if h >= 0]
-    
-    if not hits:
+    ids = [(m.start(), m.group(1)) for m in re.finditer(r'"(?:videoId|contentId)":"([\w-]{11})"', page)]
+    marks = sorted(m.start() for k in LIVE_MARKS for m in re.finditer(re.escape(k), page))
+    vid = None
+    for at in marks:
+        prev = [v for pos, v in ids if pos < at and at - pos < 15000]
+        if prev:
+            vid = prev[-1]
+            break
+    if not vid:
         return {"live": False}
-    at = min(hits)
-    before = list(re.finditer(r'"(?:videoId|contentId)":"([\w-]{11})"', page[:at]))
-    print("debug mark", at, "ids before", len(before), [b.group(1) for b in before[-3:]])
-    if not before:
-        return {"live": False}
-    vid = before[-1].group(1)
-    seg = page[page.find(vid):at + 20000]
+    seg = page[page.find(vid):page.find(vid) + 30000]
     t = (re.search(r'"title":\{"content":"((?:[^"\\]|\\.)*)"', seg)
          or re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', seg))
     title = json.loads('"' + t.group(1) + '"') if t else ""
