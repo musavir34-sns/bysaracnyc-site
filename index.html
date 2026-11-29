@@ -179,6 +179,21 @@
   footer{padding:40px var(--pad) 32px;border-top:1px solid var(--hair)}
   .foot-word{font-family:"Archivo",Arial,sans-serif;font-weight:800;font-size:clamp(40px,10vw,150px);line-height:.9;margin:0 0 20px;color:var(--rouge-2);direction:ltr}
   .copy{margin:0;font-size:14px;color:#9A928E}
+  /* awareness / breathing */
+  .aware{border-top:1px solid var(--hair)}
+  .aware-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+  .breath{position:relative;width:min(380px,80vw);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+  .breath::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);border-radius:50%;opacity:.55}
+  .breath .orb{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(200,162,106,.30) 0%,rgba(90,11,24,.55) 60%,rgba(62,7,17,.0) 72%);transform:scale(.42);transition-property:transform;transition-timing-function:ease-in-out}
+  .breath .read{position:relative;text-align:center}
+  .breath .ph{display:block;font-family:var(--wide);font-weight:700;font-size:clamp(24px,2.6vw,34px);color:var(--white)}
+  .breath .ct{display:block;font-size:15px;color:var(--gold);margin-top:6px;min-height:1.4em}
+  .br-ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 18px}
+  .br-left{color:var(--mist);font-size:15px}
+  .br-left b{color:var(--white);font-weight:500;font-variant-numeric:tabular-nums}
+  .br-note{font-size:14px;color:#9A928E;max-width:34em;margin:0}
+  @media (prefers-reduced-motion:reduce){.breath .orb{transition:none!important;transform:scale(.8)!important}}
+  @media (max-width:820px){.aware-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -189,6 +204,7 @@
 <header class="bar">
   <nav class="nav" aria-label="Menu" data-i18n-aria="menu">
     <a href="#moda" data-i18n="nav_fashion">Moda</a>
+    <a href="#farkindalik" data-i18n="nav_aware">Farkındalık</a>
     <a href="#youtube" data-i18n="nav_youtube">YouTube</a>
     <a href="#hakkinda" data-i18n="nav_about">Hakkında</a>
     <a href="#ozel-tasarim" data-i18n="nav_contact">Özel tasarım</a>
@@ -286,6 +302,26 @@
     </div>
   </section>
 
+  <section class="sec aware" id="farkindalik" aria-labelledby="t-aware">
+    <div class="in aware-grid">
+      <div>
+        <p class="kicker" data-i18n="aw_k">Farkındalık</p>
+        <h2 id="t-aware" data-i18n="aw_h">Bir nefeslik AN</h2>
+        <p class="lede" data-i18n="aw_p">Gün ne kadar hızlı akarsa aksın, AN'ı kurmak üç dakika sürer. Halkayla birlikte 4 saniye nefes al, 4 saniye tut, 6 saniyede bırak.</p>
+        <div class="br-ctrl">
+          <button type="button" class="btn gold" id="brBtn" data-i18n="br_start">Nefes molasını başlat</button>
+          <span class="br-left"><span data-i18n="br_left">Kalan süre</span>: <b id="brTime">3:00</b></span>
+        </div>
+        <p class="br-note" data-i18n="br_note">Baş dönmesi ya da rahatsızlık hissedersen egzersizi bırak, normal nefesine dön.</p>
+      </div>
+      <div class="breath" aria-hidden="true">
+        <span class="orb" id="brOrb"></span>
+        <span class="read"><span class="ph" id="brPh">✦</span><span class="ct" id="brCt"></span></span>
+      </div>
+      <p class="sr" id="brLive" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </section>
+
   <section class="sec" id="youtube" aria-labelledby="t-yt">
     <div class="in">
       <p class="kicker">YouTube — SibeL SARAC</p>
@@ -371,7 +407,8 @@
   <p class="copy">© <span id="yr">2026</span> Sibel Saraç — bysaracnyc.com</p>
 </footer>
 
-<script src="i18n.js?v=20261128c"></script>
+<span hidden id="brWords"><span data-i18n="br_in">Nefes al</span><span data-i18n="br_hold">Tut</span><span data-i18n="br_out">Ver</span><span data-i18n="br_stop">Durdur</span><span data-i18n="br_done">Tamamlandı. AN'dasın.</span><span data-i18n="br_start">Nefes molasını başlat</span></span>
+<script src="i18n.js?v=20261128n"></script>
 <script>
 {
   const root=document.documentElement;
@@ -405,6 +442,35 @@
   setLang(T[q]||q==='tr'?q:saved||(['tr','en','fr','es','it','ru','ar','fa'].includes(nav)?nav:'en'));
   lbtns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 
+
+  // breathing (3 min: 4 in / 4 hold / 6 out)
+  {
+    const btn=document.getElementById('brBtn'),orb=document.getElementById('brOrb'),ph=document.getElementById('brPh'),
+      ct=document.getElementById('brCt'),tm=document.getElementById('brTime'),live=document.getElementById('brLive'),
+      W=[...document.querySelectorAll('#brWords [data-i18n]')];
+    const w=i=>W[i].textContent; // 0 in,1 hold,2 out,3 stop,4 done,5 start
+    const PH=[[0,4,1],[1,4,1],[2,6,.42]],TOTAL=180;
+    let on=false,t0=0,tick=null,last=-1;
+    const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+    const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stop=(done)=>{on=false;clearInterval(tick);last=-1;btn.setAttribute('aria-pressed','false');btn.textContent=w(5);
+      orb.style.transitionDuration='2s';orb.style.transform='scale(.42)';ct.textContent='';tm.textContent=fmt(TOTAL);
+      ph.textContent=done?w(4):'✦';if(done)live.textContent=w(4)};
+    const frame=()=>{
+      const el=(performance.now()-t0)/1000;
+      if(el>=TOTAL){stop(true);return}
+      const c=el%14;let i=0,s=c;while(s>=PH[i][1]){s-=PH[i][1];i++}
+      const idx=Math.floor(el/14)*3+i;
+      if(idx!==last){last=idx;const [k,d,sc]=PH[i];ph.textContent=w(k);live.textContent=w(k);
+        orb.style.transitionDuration=d+'s';if(!rm())orb.style.transform='scale('+sc+')'}
+      ct.textContent=Math.ceil(PH[i][1]-s);
+      tm.textContent=fmt(Math.ceil(TOTAL-el));
+    };
+    btn.setAttribute('aria-pressed','false');
+    btn.addEventListener('click',()=>{if(on){stop(false);return}
+      on=true;btn.setAttribute('aria-pressed','true');btn.textContent=w(3);t0=performance.now();frame();tick=setInterval(frame,250)});
+    document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{btn.textContent=on?w(3):w(5);if(on)last=-1;else ph.textContent='✦'}));
+  }
   // text size
   const sizeBtns=document.querySelectorAll('[data-size]');
   const setSize=s=>{root.dataset.size=s;sizeBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===s?'true':'false'));try{localStorage.setItem('size',s)}catch(e){}};
