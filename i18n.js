@@ -3,7 +3,7 @@
 window.I18N = {
 
 en: {
-st4:"highest views on a single live stream", st_since:"The channel launched in April 2025. Figures as of December 2026.", more_h:"More streams", skip:"Skip to content", menu:"Menu", nav_fashion:"Fashion", nav_youtube:"YouTube", nav_about:"About", nav_contact:"Custom design",
+st4:"highest views on a single live stream", st_since:"The channel launched in April 2025. Figures update automatically from YouTube every day.", more_h:"More streams", skip:"Skip to content", menu:"Menu", nav_fashion:"Fashion", nav_youtube:"YouTube", nav_about:"About", nav_contact:"Custom design",
 lang_label:"Choose language", textsize:"Text size", prev:"Previous photo", pause:"Pause or play the slideshow", next:"Next photo",
 alt1:"Sibel Saraç on a New York street in a knit jacket with a denim pocket", alt2:"In a colourful striped crochet hooded wrap, holding a coffee", alt3:"In a brown appliqué knit coat and a hood with ears", alt4:"A selfie in Times Square during a live stream", alt5:"Portrait with orange-lens sunglasses and crystal jewellery",
 hero_sub:"Fashion designer and digital creator. Fashion, the sky and life from New York.", btn_designs:"Designs", btn_watch:"Live streams",
@@ -37,7 +37,7 @@ tick:["LIVE FROM THE STREETS OF NEW YORK","BECOME A MEMBER FOR EXCLUSIVE STREAMS
 },
 
 fr: {
-st4:"vues record pour un seul direct", st_since:"La chaîne a été lancée en avril 2025. Chiffres de décembre 2026.", more_h:"Plus de directs", skip:"Aller au contenu", menu:"Menu", nav_fashion:"Mode", nav_youtube:"YouTube", nav_about:"À propos", nav_contact:"Création sur mesure",
+st4:"vues record pour un seul direct", st_since:"La chaîne a été lancée en avril 2025. Les chiffres sont mis à jour automatiquement chaque jour depuis YouTube.", more_h:"Plus de directs", skip:"Aller au contenu", menu:"Menu", nav_fashion:"Mode", nav_youtube:"YouTube", nav_about:"À propos", nav_contact:"Création sur mesure",
 lang_label:"Choisir la langue", textsize:"Taille du texte", prev:"Photo précédente", pause:"Mettre en pause ou relancer le diaporama", next:"Photo suivante",
 alt1:"Sibel Saraç dans une rue de New York, en veste tricotée à poche en denim", alt2:"Dans une cape à capuche au crochet à rayures colorées, un café à la main", alt3:"En manteau tricoté marron à appliqués et capuche à oreilles", alt4:"Selfie à Times Square pendant un direct", alt5:"Portrait avec lunettes aux verres orange et bijoux en cristal",
 hero_sub:"Créatrice de mode et créatrice de contenu. La mode, le ciel et la vie depuis New York.", btn_designs:"Créations", btn_watch:"Directs",
@@ -71,7 +71,7 @@ tick:["EN DIRECT DES RUES DE NEW YORK","DEVENEZ MEMBRE POUR DES DIRECTS EXCLUSIF
 },
 
 es: {
-st4:"récord de visualizaciones en un solo directo", st_since:"El canal se creó en abril de 2025. Cifras a diciembre de 2026.", more_h:"Más directos", skip:"Ir al contenido", menu:"Menú", nav_fashion:"Moda", nav_youtube:"YouTube", nav_about:"Sobre mí", nav_contact:"Diseño a medida",
+st4:"récord de visualizaciones en un solo directo", st_since:"El canal se creó en abril de 2025. Las cifras se actualizan automáticamente cada día desde YouTube.", more_h:"Más directos", skip:"Ir al contenido", menu:"Menú", nav_fashion:"Moda", nav_youtube:"YouTube", nav_about:"Sobre mí", nav_contact:"Diseño a medida",
 lang_label:"Elegir idioma", textsize:"Tamaño del texto", prev:"Foto anterior", pause:"Pausar o reanudar la presentación", next:"Foto siguiente",
 alt1:"Sibel Saraç en una calle de Nueva York con chaqueta de punto y bolsillo vaquero", alt2:"Con una capa de ganchillo con capucha y rayas de colores, con un café", alt3:"Con un abrigo de punto marrón con apliques y capucha con orejas", alt4:"Selfi en Times Square durante un directo", alt5:"Retrato con gafas de cristales naranjas y joyas de cristal",
 hero_sub:"Diseñadora de moda y creadora digital. Moda, cielo y vida desde Nueva York.", btn_designs:"Diseños", btn_watch:"Directos",
@@ -105,7 +105,7 @@ tick:["EN DIRECTO DESDE LAS CALLES DE NUEVA YORK","HAZTE MIEMBRO PARA DIRECTOS E
 },
 
 it: {
-st4:"record di visualizzazioni in una sola diretta", st_since:"Il canale è nato ad aprile 2025. Dati aggiornati a dicembre 2026.", more_h:"Altre dirette", skip:"Vai al contenuto", menu:"Menu", nav_fashion:"Moda", nav_youtube:"YouTube", nav_about:"Chi sono", nav_contact:"Design su misura",
+st4:"record di visualizzazioni in una sola diretta", st_since:"Il canale è nato ad aprile 2025. I dati si aggiornano automaticamente ogni giorno da YouTube.", more_h:"Altre dirette", skip:"Vai al contenuto", menu:"Menu", nav_fashion:"Moda", nav_youtube:"YouTube", nav_about:"Chi sono", nav_contact:"Design su misura",
 lang_label:"Scegli la lingua", textsize:"Dimensione del testo", prev:"Foto precedente", pause:"Metti in pausa o riprendi la presentazione", next:"Foto successiva",
 alt1:"Sibel Saraç in una strada di New York con una giacca in maglia e tasca in denim", alt2:"Con una mantella all’uncinetto con cappuccio a righe colorate e un caffè in mano", alt3:"Con un cappotto in maglia marrone con applicazioni e cappuccio con orecchie", alt4:"Selfie a Times Square durante una diretta", alt5:"Ritratto con occhiali dalle lenti arancioni e gioielli di cristallo",
 hero_sub:"Stilista e creatrice digitale. Moda, cielo e vita da New York.", btn_designs:"Creazioni", btn_watch:"Dirette",
@@ -139,7 +139,7 @@ tick:["IN DIRETTA DALLE STRADE DI NEW YORK","DIVENTA MEMBRO PER LE DIRETTE ESCLU
 },
 
 ru: {
-st4:"рекорд просмотров одного эфира", st_since:"Канал создан в апреле 2025 года. Данные на декабрь 2026 года.", more_h:"Ещё эфиры", skip:"Перейти к содержанию", menu:"Меню", nav_fashion:"Мода", nav_youtube:"YouTube", nav_about:"Обо мне", nav_contact:"Индивидуальный дизайн",
+st4:"рекорд просмотров одного эфира", st_since:"Канал создан в апреле 2025 года. Данные обновляются автоматически каждый день с YouTube.", more_h:"Ещё эфиры", skip:"Перейти к содержанию", menu:"Меню", nav_fashion:"Мода", nav_youtube:"YouTube", nav_about:"Обо мне", nav_contact:"Индивидуальный дизайн",
 lang_label:"Выберите язык", textsize:"Размер текста", prev:"Предыдущее фото", pause:"Остановить или продолжить слайд-шоу", next:"Следующее фото",
 alt1:"Сибель Сарач на улице Нью-Йорка в вязаном жакете с джинсовым карманом", alt2:"В цветной полосатой вязаной накидке с капюшоном, с кофе в руке", alt3:"В коричневом вязаном пальто с аппликациями и капюшоне с ушками", alt4:"Селфи на Таймс-сквер во время прямого эфира", alt5:"Портрет в очках с оранжевыми линзами и украшениях с кристаллами",
 hero_sub:"Дизайнер одежды и автор контента. Мода, небо и жизнь из Нью-Йорка.", btn_designs:"Дизайны", btn_watch:"Прямые эфиры",
@@ -173,7 +173,7 @@ tick:["ПРЯМОЙ ЭФИР С УЛИЦ НЬЮ-ЙОРКА","СТАНЬТЕ УЧ
 },
 
 ar: {
-st4:"أعلى مشاهدات لبث مباشر واحد", st_since:"أُطلقت القناة في أبريل 2025. الأرقام حتى ديسمبر 2026.", more_h:"المزيد من البث", skip:"الانتقال إلى المحتوى", menu:"القائمة", nav_fashion:"الأزياء", nav_youtube:"يوتيوب", nav_about:"نبذة عني", nav_contact:"تصميم خاص",
+st4:"أعلى مشاهدات لبث مباشر واحد", st_since:"أُطلقت القناة في أبريل 2025. تُحدَّث الأرقام تلقائيًا كل يوم من يوتيوب.", more_h:"المزيد من البث", skip:"الانتقال إلى المحتوى", menu:"القائمة", nav_fashion:"الأزياء", nav_youtube:"يوتيوب", nav_about:"نبذة عني", nav_contact:"تصميم خاص",
 lang_label:"اختر اللغة", textsize:"حجم النص", prev:"الصورة السابقة", pause:"إيقاف العرض أو تشغيله", next:"الصورة التالية",
 alt1:"سيبل ساراتش في أحد شوارع نيويورك بسترة محبوكة بجيب من الدنيم", alt2:"بعباءة كروشيه بغطاء رأس وخطوط ملونة وفي يدها قهوة", alt3:"بمعطف محبوك بني مزين برقع وغطاء رأس بأذنين", alt4:"صورة سيلفي في تايمز سكوير أثناء بث مباشر", alt5:"صورة شخصية بنظارة ذات عدسات برتقالية وإكسسوارات كريستال",
 hero_sub:"مصممة أزياء وصانعة محتوى رقمي. الأزياء والسماء والحياة من نيويورك.", btn_designs:"التصاميم", btn_watch:"البث المباشر",
@@ -207,7 +207,7 @@ tick:["بث مباشر من شوارع نيويورك","انضموا كأعضا�
 },
 
 fa: {
-st4:"بیشترین بازدید یک پخش زنده", st_since:"کانال در آوریل ۲۰۲۵ راه‌اندازی شد. آمار تا دسامبر ۲۰۲۶.", more_h:"پخش‌های بیشتر", skip:"رفتن به محتوا", menu:"منو", nav_fashion:"مد", nav_youtube:"یوتیوب", nav_about:"درباره من", nav_contact:"طراحی سفارشی",
+st4:"بیشترین بازدید یک پخش زنده", st_since:"کانال در آوریل ۲۰۲۵ راه‌اندازی شد. آمار هر روز به‌طور خودکار از یوتیوب به‌روز می‌شود.", more_h:"پخش‌های بیشتر", skip:"رفتن به محتوا", menu:"منو", nav_fashion:"مد", nav_youtube:"یوتیوب", nav_about:"درباره من", nav_contact:"طراحی سفارشی",
 lang_label:"انتخاب زبان", textsize:"اندازه متن", prev:"عکس قبلی", pause:"توقف یا پخش نمایش عکس‌ها", next:"عکس بعدی",
 alt1:"سیبل ساراچ در خیابانی در نیویورک با ژاکت بافتنی و جیب جین", alt2:"با شنل قلاب‌بافی کلاه‌دار با راه‌راه‌های رنگی و قهوه در دست", alt3:"با پالتوی بافتنی قهوه‌ای با وصله‌دوزی و کلاه گوش‌دار", alt4:"سلفی در تایمز اسکوئر هنگام پخش زنده", alt5:"پرتره با عینک شیشه نارنجی و زیورآلات کریستالی",
 hero_sub:"طراح مد و تولیدکننده محتوای دیجیتال. مد، آسمان و زندگی از نیویورک.", btn_designs:"طراحی‌ها", btn_watch:"پخش زنده",
